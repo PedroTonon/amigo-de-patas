@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Solicitação de adoção | Amigo de Patas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-adocao">
+
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/#animais">Adotar</a>
+            <a href="/#sobre">Sobre</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <a class="voltar"
+           th:href="@{/animais/{id}(id=${animal.ID})}">
+            Voltar para os detalhes
+        </a>
+
+        <section class="formulario-adocao">
+
+            <h1>Solicitação de adoção</h1>
+
+            <p>
+                Preencha seus dados para adotar este animal.
+            </p>
+
+            <div class="animal-selecionado">
+
+                <h2 th:text="${animal.nome}"></h2>
+
+                <p>
+                    <span th:text="${animal.especie}"></span>
+                    -
+                    <span th:text="${animal.idade}"></span>
+                    <span th:text="${animal.idade == 1
+                        ? 'ano' : 'anos'}"></span>
+                    -
+                    <span th:text="${animal.porte == 'Medio'
+                        ? 'Médio' : animal.porte}"></span>
+                </p>
+
+            </div>
+
+            <div class="mensagem-erro"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+            </div>
+
+            <div class="mensagem-sucesso"
+                 th:if="${mensagem != null}"
+                 th:text="${mensagem}">
+            </div>
+
+            <form method="post"
+                  th:action="@{/adocao/{id}(id=${animal.ID})}">
+
+                <div class="campo-formulario">
+
+                    <label for="nome">Nome completo</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        th:value="${nome}"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="cpf">CPF</label>
+
+                    <input
+                        type="text"
+                        id="cpf"
+                        name="cpf"
+                        placeholder="000.000.000-00"
+                        th:value="${cpf}"
+                        maxlength="14"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+                
+                <p class="aviso-privacidade">
+                    Os dados informados serão utilizados para identificar
+                    o adotante e registrar a adoção no sistema.
+                    Este site é um projeto acadêmico.
+                    Utilize apenas dados fictícios.
+                </p>
+                
+                <button type="submit"
+                        class="btn btn-adotar">
+
+                    Confirmar adoção
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Amigo de Patas - Projeto Extensionista</p>
+    </footer>
+
+</body>
+</html>

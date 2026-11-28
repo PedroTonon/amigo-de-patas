@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amigo de Patas | Adoção de Animais</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/#animais">Adotar</a>
+            <a href="/#sobre">Sobre</a>
+            <a th:href="@{/animais/cadastro}">Cadastrar</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Seu novo melhor amigo está aqui!</h1>
+
+        <p>
+            Conheça animais que esperam por
+            um lar cheio de amor.
+        </p>
+
+        <a href="#animais" class="btn">
+            Encontrar um amigo
+        </a>
+    </section>
+
+    <main id="animais">
+        <h2>Animais disponíveis para adoção</h2>
+
+        <p>
+            Encontre um companheiro especial
+            para sua família.
+        </p>
+
+        
+        <form class="filters" method="get" th:action="@{/}">
+
+            <!-- Pesquisa por nome -->
+            <input
+                type="text"
+                name="busca"
+                placeholder="Pesquisar pelo nome..."
+                th:value="${busca}"
+            >
+
+            <!-- Filtro por especie -->
+            <select name="especie">
+                <option value="">Todas as espécies</option>
+                <option value="Cachorro"
+                        th:selected="${especie == 'Cachorro'}">
+                    Cachorro
+                </option>
+                <option value="Gato"
+                        th:selected="${especie == 'Gato'}">
+                    Gato
+                </option>
+            </select>
+
+            <!-- Filtro por sexo -->
+            <select name="sexo">
+                <option value="">Todos os sexos</option>
+                <option value="Macho"
+                        th:selected="${sexo == 'Macho'}">
+                    Macho
+                </option>
+                <option value="Femea"
+                        th:selected="${sexo == 'Femea'}">
+                    Fêmea
+                </option>
+            </select>
+
+            <!-- Filtro por porte -->
+            <select name="porte">
+                <option value="">Todos os portes</option>
+                <option value="Pequeno"
+                        th:selected="${porte == 'Pequeno'}">
+                    Pequeno
+                </option>
+                <option value="Medio"
+                        th:selected="${porte == 'Medio'}">
+                    Médio
+                </option>
+                <option value="Grande"
+                        th:selected="${porte == 'Grande'}">
+                    Grande
+                </option>
+            </select>
+
+            <!-- Filtro por idade maxima -->
+            <select name="idade">
+                <option value="">Todas as idades</option>
+                <option value="1" th:selected="${idade == 1}">
+                    Até 1 ano
+                </option>
+                <option value="3" th:selected="${idade == 3}">
+                    Até 3 anos
+                </option>
+                <option value="5" th:selected="${idade == 5}">
+                    Até 5 anos
+                </option>
+            </select>
+
+            <button class="btn" type="submit">
+                Aplicar filtros
+            </button>
+
+            <a class="btn" th:href="@{/}">
+                Limpar filtros
+            </a>
+
+        </form>
+
+
+        <div class="grid">
+            <article
+                class="card"
+                th:each="animal : ${animais}"
+            >
+                <div class="pet-image">
+
+                    <img
+                        th:if="${animal.foto != null
+                                and !animal.foto.isEmpty()}"
+                        th:src="${animal.foto}"
+                        th:alt="${animal.nome}"
+                    >
+
+                    <span
+                        th:if="${animal.foto == null
+                                or animal.foto.isEmpty()}"
+                    >
+                        Foto do animal
+                    </span>
+
+                </div>
+
+                <div class="card-content">
+                    <h3 th:text="${animal.nome}">
+                        Nome do animal
+                    </h3>
+
+                    <p>
+                        <span th:text="${animal.especie}">
+                            Espécie
+                        </span>
+                        -
+                        <span th:text="${animal.idade}">
+                            Idade
+                        </span>
+                        anos
+                    </p>
+
+                    <p>
+                        Porte:
+                        <span th:text="${animal.porte}">
+                            Porte
+                        </span>
+                    </p>
+
+                    <a
+                        class="btn"
+                        th:href="@{/animais/{id}(id=${animal.ID})}"
+                    >
+                        Ver detalhes
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <p th:if="${#lists.isEmpty(animais)}">
+            Nenhum animal encontrado.
+        </p>
+
+        <section id="sobre">
+            <h2>Sobre o projeto</h2>
+
+            <p>
+                Nosso objetivo é aproximar animais
+                que precisam de um lar de pessoas
+                interessadas em adotar.
+            </p>
+
+            <p>
+                Esta é uma versão demonstrativa
+                do sistema.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Amigo de Patas - Projeto Extensionista
+        </p>
+    </footer>
+</body>
+</html>

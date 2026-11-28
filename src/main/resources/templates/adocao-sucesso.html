@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Adoção realizada | Amigo de Patas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-adocao">
+
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/#animais">Adotar</a>
+            <a href="/#sobre">Sobre</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="confirmacao-adocao">
+
+            <div class="icone-sucesso">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M5 12l4 4L19 6"/>
+
+                </svg>
+            </div>
+
+            <h1>Adoção realizada com sucesso!</h1>
+
+            <p>
+                Parabéns! Você acabou de adotar
+                <strong th:text="${nomeAnimal}"></strong>.
+            </p>
+
+            <p>
+                Obrigado por oferecer um novo lar
+                e uma nova oportunidade para este animal.
+            </p>
+
+            <a class="btn btn-adotar"
+               th:href="@{/}">
+
+                Voltar para a página inicial
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Amigo de Patas - Projeto Extensionista</p>
+    </footer>
+
+</body>
+</html>

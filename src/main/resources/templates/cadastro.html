@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastrar animal | Amigo de Patas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-cadastro">
+
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/#animais">Adotar</a>
+            <a href="/#sobre">Sobre</a>
+            <a th:href="@{/animais/cadastro}">Cadastrar</a>
+            <form th:action="@{/logout}" method="post" class="form-logout">
+                <button type="submit" class="btn-logout">
+                    Sair
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main>
+
+        <a class="voltar" th:href="@{/}">
+            Voltar para a página inicial
+        </a>
+
+        <section class="formulario-cadastro">
+
+            <h1>Cadastrar animal</h1>
+
+            <p>
+                Preencha as informações do animal que
+                será disponibilizado para adoção.
+            </p>
+
+            <div class="mensagem-erro"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+            </div>
+
+            <div class="mensagem-sucesso"
+                 th:if="${mensagem != null}"
+                 th:text="${mensagem}">
+            </div>
+
+            <form method="post"
+                  th:action="@{/animais/cadastro}">
+
+                <div class="campo-formulario">
+
+                    <label for="nome">Nome do animal</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Ex.: Max"
+                        th:value="${nome}"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="campos-duplos">
+
+                    <div class="campo-formulario">
+
+                        <label for="especie">Espécie</label>
+
+                        <select id="especie"
+                                name="especie"
+                                required>
+
+                            <option value="">
+                                Selecione a espécie
+                            </option>
+
+                            <option value="Cachorro"
+                                    th:selected="${especie == 'Cachorro'}">
+                                Cachorro
+                            </option>
+
+                            <option value="Gato"
+                                    th:selected="${especie == 'Gato'}">
+                                Gato
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        <label for="sexo">Sexo</label>
+
+                        <select id="sexo"
+                                name="sexo"
+                                required>
+
+                            <option value="">
+                                Selecione o sexo
+                            </option>
+
+                            <option value="Macho"
+                                    th:selected="${sexo == 'Macho'}">
+                                Macho
+                            </option>
+
+                            <option value="Femea"
+                                    th:selected="${sexo == 'Femea'}">
+                                Fêmea
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        <label for="idade">Idade (anos)</label>
+
+                        <input
+                            type="number"
+                            id="idade"
+                            name="idade"
+                            placeholder="Ex.: 2"
+                            th:value="${idade}"
+                            min="0"
+                            max="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        <label for="porte">Porte</label>
+
+                        <select id="porte"
+                                name="porte"
+                                required>
+
+                            <option value="">
+                                Selecione o porte
+                            </option>
+
+                            <option value="Pequeno"
+                                    th:selected="${porte == 'Pequeno'}">
+                                Pequeno
+                            </option>
+
+                            <option value="Medio"
+                                    th:selected="${porte == 'Medio'}">
+                                Médio
+                            </option>
+
+                            <option value="Grande"
+                                    th:selected="${porte == 'Grande'}">
+                                Grande
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="descricao">Descrição</label>
+
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Descreva as características do animal..."
+                        th:text="${descricao}"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="foto">
+                        URL da foto (opcional)
+                    </label>
+
+                    <input
+                        type="url"
+                        id="foto"
+                        name="foto"
+                        placeholder="https://..."
+                        th:value="${foto}"
+                        maxlength="255"
+                    >
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-adotar">
+
+                    Cadastrar animal
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Amigo de Patas - Projeto Extensionista</p>
+    </footer>
+
+</body>
+</html>

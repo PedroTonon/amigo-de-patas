@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Área Administrativa | Amigo de Patas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-login">
+
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a th:href="@{/}">Início</a>
+            <a th:href="@{/#animais}">Adotar</a>
+            <a th:href="@{/#sobre}">Sobre</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="formulario-login">
+
+            <div class="icone-login">
+                <svg width="26" height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="11" width="18"
+                          height="11" rx="2"/>
+
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+
+                </svg>
+            </div>
+
+            <h1>Área administrativa</h1>
+
+            <p class="subtitulo-login">
+                Entre com suas credenciais para gerenciar
+                o cadastro de animais.
+            </p>
+
+            <div class="mensagem-erro"
+                 th:if="${param.error}">
+                Usuário ou senha incorretos.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="campo-formulario">
+                    <label for="username">Usuário</label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Digite seu usuário"
+                           autocomplete="username"
+                           required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="password">Senha</label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Digite sua senha"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-login">
+                    Entrar
+                </button>
+
+            </form>
+
+            <a class="voltar-login" th:href="@{/}">
+                Voltar à página inicial
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Amigo de Patas - Projeto Extensionista
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${animal.nome} + ' | Amigo de Patas'">
+        Detalhes do animal
+    </title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="pagina-detalhes">
+
+    <header>
+        <div class="logo">Amigo de Patas</div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/#animais">Adotar</a>
+            <a href="/#sobre">Sobre</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <a class="voltar" th:href="@{/#animais}">
+            Voltar para os animais
+        </a>
+
+        <section class="detalhes">
+
+            <div class="pet-image">
+
+                <img
+                    th:if="${animal.foto != null
+                            and !animal.foto.isEmpty()}"
+                    th:src="${animal.foto}"
+                    th:alt="${animal.nome}"
+                >
+
+                <span
+                    th:if="${animal.foto == null
+                            or animal.foto.isEmpty()}"
+                >
+                    Foto do animal
+                </span>
+
+            </div>
+
+            <div class="informacoes">
+
+                <h1 th:text="${animal.nome}">
+                    Nome do animal
+                </h1>
+
+                <p class="status"
+                   th:text="${animal.status == 'DISPONIVEL'
+                   ? 'Disponível para adoção' : 'Adotado'}">
+                </p>
+
+                <hr>
+
+                <p>
+                    <strong>Espécie:</strong>
+                    <span th:text="${animal.especie}"></span>
+                </p>
+
+                <p>
+                    <strong>Sexo:</strong>
+                    <span th:text="${animal.sexo == 'Femea'
+                        ? 'Fêmea' : animal.sexo}"></span>
+                </p>
+
+                <p>
+                    <strong>Idade:</strong>
+                    <span th:text="${animal.idade}"></span>
+                    <span th:text="${animal.idade == 1
+                        ? 'ano' : 'anos'}"></span>
+                </p>
+
+                <p>
+                    <strong>Porte:</strong>
+                    <span th:text="${animal.porte == 'Medio'
+                        ? 'Médio' : animal.porte}"></span>
+                </p>
+
+                <div class="descricao">
+
+                    <h2>Sobre o animal</h2>
+
+                    <p th:text="${animal.descricao}">
+                        Descrição do animal
+                    </p>
+
+                </div>
+
+                <a
+                    class="btn btn-adotar"
+                    th:if="${animal.status == 'DISPONIVEL'}"
+                    th:href="@{/adocao/{id}(id=${animal.ID})}"
+                >
+                    Quero adotar
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Amigo de Patas - Projeto Extensionista
+        </p>
+    </footer>
+
+</body>
+</html>

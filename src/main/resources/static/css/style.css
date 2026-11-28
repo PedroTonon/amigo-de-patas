@@ -1,0 +1,617 @@
+
+/* ==========================================
+   ESTILOS GERAIS
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f8f5;
+    color: #25352c;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+/* ==========================================
+   CABEÇALHO E NAVEGAÇÃO
+   ========================================== */
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #35734b;
+}
+
+nav a {
+    margin-left: 22px;
+    color: #25352c;
+    text-decoration: none;
+}
+
+/* ==========================================
+   BOTÕES
+   ========================================== */
+
+.btn {
+    display: inline-block;
+    background: #35734b;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+
+footer {
+    text-align: center;
+    background: #253e2d;
+    color: white;
+    padding: 28px;
+    margin-top: 50px;
+}
+
+/* ==========================================
+   PÁGINA INICIAL
+   ========================================== */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: #dcebdd;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin: 0 0 16px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #526257;
+}
+
+/* Pesquisa e filtros */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    border: 1px solid #d3d9d2;
+    border-radius: 7px;
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Listagem de animais */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px #00000010;
+}
+
+.pet-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5efe4;
+    color: #56745d;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.card .pet-image {
+    height: 190px;
+    font-size: 16px;
+}
+
+.pet-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 23px;
+}
+
+.card p {
+    color: #607065;
+}
+
+.card .btn {
+    width: 100%;
+    text-align: center;
+}
+
+#sobre {
+    margin-top: 65px;
+}
+
+/* ==========================================
+   PÁGINA DE DETALHES
+   ========================================== */
+
+.pagina-detalhes main {
+    min-height: 70vh;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #35734b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #00000010;
+}
+
+.detalhes .pet-image {
+    min-height: 350px;
+    border-radius: 12px;
+}
+
+.informacoes h1 {
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.status {
+    color: #35734b;
+    font-weight: bold;
+}
+
+.informacoes p {
+    line-height: 1.6;
+}
+
+.descricao {
+    margin-top: 25px;
+}
+
+.descricao p {
+    color: #607065;
+}
+
+.detalhes hr {
+    border: none;
+    border-top: 1px solid #d3d9d2;
+    margin: 20px 0;
+}
+
+.btn-adotar {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .detalhes {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .detalhes .pet-image {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   PÁGINA DE ADOÇÃO
+   ========================================== */
+
+.pagina-adocao main {
+    max-width: 600px;
+    min-height: 70vh;
+}
+
+.formulario-adocao {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #00000010;
+}
+
+.formulario-adocao h1 {
+    margin: 0 0 15px;
+    font-size: 30px;
+}
+
+.formulario-adocao > p {
+    color: #607065;
+    line-height: 1.6;
+}
+
+.animal-selecionado {
+    background: #e5efe4;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.animal-selecionado h2 {
+    margin: 0 0 8px;
+    color: #35734b;
+}
+
+.animal-selecionado p {
+    margin: 0;
+    color: #56745d;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo-formulario label {
+    font-weight: bold;
+}
+
+.campo-formulario input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d3d9d2;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.campo-formulario input:focus {
+    outline: 2px solid #35734b;
+    outline-offset: 1px;
+}
+
+.mensagem-erro {
+    background: #fce8e8;
+    color: #a52b2b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.mensagem-sucesso {
+    background: #e5efe4;
+    color: #35734b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .formulario-adocao {
+        padding: 20px;
+    }
+
+    .formulario-adocao h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* ==========================================
+   CONFIRMAÇÃO DE ADOÇÃO
+   ========================================== */
+
+.confirmacao-adocao {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 16px #00000010;
+}
+
+.icone-sucesso {
+    width: 80px;
+    height: 80px;
+    background: #e5efe4;
+    color: #35734b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.icone-sucesso svg {
+    width: 42px;
+    height: 42px;
+}
+
+.confirmacao-adocao h1 {
+    color: #35734b;
+    font-size: 30px;
+    margin: 0 0 20px;
+}
+
+.confirmacao-adocao p {
+    color: #607065;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .confirmacao-adocao {
+        padding: 25px;
+    }
+
+    .confirmacao-adocao h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* ==========================================
+   PÁGINA DE CADASTRO DE ANIMAIS
+   ========================================== */
+
+.pagina-cadastro main {
+    max-width: 750px;
+    min-height: 70vh;
+}
+
+.formulario-cadastro {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #00000010;
+}
+
+.formulario-cadastro h1 {
+    margin: 0 0 15px;
+    font-size: 30px;
+}
+
+.formulario-cadastro > p {
+    color: #607065;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.campos-duplos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.campo-formulario select,
+.campo-formulario textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d3d9d2;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: white;
+    color: #25352c;
+}
+
+.campo-formulario textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    outline: 2px solid #35734b;
+    outline-offset: 1px;
+}
+
+@media (max-width: 600px) {
+
+    .formulario-cadastro {
+        padding: 20px;
+    }
+
+    .formulario-cadastro h1 {
+        font-size: 25px;
+    }
+
+    .campos-duplos {
+        grid-template-columns: 1fr;
+    }
+}
+
+.aviso-privacidade {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+/* Logout administrativo */
+
+.form-logout {
+    display: inline-block;
+    margin: 0;
+}
+
+.btn-logout {
+    background: transparent;
+    color: #35734b;
+    border: 1px solid #35734b;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-logout:hover {
+    background: #35734b;
+    color: white;
+}
+
+/* =========================
+   Página de Login
+========================= */
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-login main {
+    flex: 1;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}
+
+.formulario-login {
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.icone-login {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #dcebdd;
+    color: #35734b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formulario-login h1 {
+    color: #35734b;
+    text-align: center;
+    margin: 0 0 12px;
+    font-size: 26px;
+}
+
+.subtitulo-login {
+    color: #666;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.voltar-login {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #35734b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.voltar-login:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .formulario-login {
+        padding: 25px;
+    }
+
+    .formulario-login h1 {
+        font-size: 23px;
+    }
+}
