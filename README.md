@@ -4,7 +4,9 @@ Sistema web de gestão e adoção de animais, desenvolvido como projeto extensio
 
 A proposta visa aproximar organizações de proteção animal e pessoas interessadas na adoção, disponibilizando um catálogo digital de animais e simplificando o registro das adoções. A versão atual é uma demonstração acadêmica, sem efetivação de adoções reais.
 
-<!-- Adicione aqui o link público do serviço no Render. -->
+**Demonstração online:** [Acesse o Amigo de Patas](https://amigo-de-patas.onrender.com)
+
+> A aplicação é demonstrativa. Utilize somente dados fictícios ao testar o fluxo de adoção.
 
 ![Catálogo de animais disponíveis para adoção, com opções de busca e filtros](docs/screenshots/catalogo-animais.webp)
 
@@ -236,5 +238,3 @@ A configuração da hospedagem é feita por variáveis de ambiente, sem incluir 
 O projeto integra conhecimentos de Computação e Sociedade, Laboratório de Banco de Dados, Laboratório de Projetos de Software e Projeto de Protocolo de Redes, abrangendo impacto social, modelagem relacional, desenvolvimento incremental e arquitetura cliente-servidor em nuvem.
 
 Desenvolvido em equipe na PUC-SP.
-
-<!-- Inclua os nomes e as contribuições dos integrantes, com autorização do grupo. -->
