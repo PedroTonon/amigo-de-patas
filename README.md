@@ -6,6 +6,8 @@ A proposta visa aproximar organizações de proteção animal e pessoas interess
 
 <!-- Adicione aqui o link público do serviço no Render. -->
 
+![Catálogo de animais disponíveis para adoção, com opções de busca e filtros](docs/screenshots/catalogo-animais.webp)
+
 ## Funcionalidades
 
 - Visualização dos animais disponíveis para adoção.
@@ -15,6 +17,45 @@ A proposta visa aproximar organizações de proteção animal e pessoas interess
 - Reutilização do cadastro do adotante quando o CPF já está registrado.
 - Atualização automática do status do animal após a adoção.
 - Cadastro de novos animais em área administrativa autenticada.
+
+## Demonstração do sistema
+
+### Detalhes do animal
+
+A página apresenta a foto, as características do animal e a opção para iniciar uma adoção.
+
+![Detalhes do animal Bob, com foto, características e botão para adoção](docs/screenshots/detalhes-animal.webp)
+
+<details>
+<summary><strong>Ver página inicial</strong></summary>
+
+A entrada do sistema apresenta o projeto e direciona o visitante ao catálogo de animais.
+
+![Página inicial do Amigo de Patas](docs/screenshots/pagina-inicial.webp)
+
+</details>
+
+<details>
+<summary><strong>Ver formulário e confirmação de adoção</strong></summary>
+
+O formulário permite registrar uma adoção demonstrativa sem criar uma conta. Informe exclusivamente dados fictícios.
+
+![Formulário de solicitação de adoção](docs/screenshots/formulario-adocao.webp)
+
+Após o registro, o sistema apresenta uma mensagem de confirmação. A captura abaixo mostra um exemplo de adoção registrada.
+
+![Tela de confirmação de uma adoção demonstrativa](docs/screenshots/confirmacao-adocao.webp)
+
+</details>
+
+<details>
+<summary><strong>Ver cadastro administrativo de animais</strong></summary>
+
+A área administrativa, protegida por autenticação, permite cadastrar animais com seus dados e uma foto opcional.
+
+![Formulário administrativo de cadastro de animais](docs/screenshots/cadastro-animal.webp)
+
+</details>
 
 ## Tecnologias
 
@@ -156,6 +197,8 @@ amigo-de-patas/
 ├── database/
 │   ├── schema.sql
 │   └── seed.sql
+├── docs/
+│   └── screenshots/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/projeto/adocao/
